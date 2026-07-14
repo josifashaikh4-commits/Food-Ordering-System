@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Food Ordering System</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+background:#f5f5f5;
+margin:0;
+padding:0;
+
+}
+
+.container{
+
+width:70%;
+margin:auto;
+margin-top:30px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 15px gray;
+
+}
+
+h1{
+
+text-align:center;
+color:#d35400;
+
+}
+
+input[type=text]{
+
+width:100%;
+padding:10px;
+font-size:16px;
+margin-bottom:20px;
+
+}
+
+.menu{
+
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+
+}
+
+.item{
+
+padding:15px;
+background:#fff3e0;
+border-radius:8px;
+font-size:18px;
+
+}
+
+button{
+
+width:100%;
+padding:12px;
+font-size:18px;
+background:#27ae60;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:20px;
+
+}
+
+button:hover{
+
+background:#219150;
+
+}
+
+.bill{
+
+margin-top:30px;
+padding:20px;
+background:#ecf9ec;
+border-radius:8px;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+table,th,td{
+
+border:1px solid gray;
+
+}
+
+th{
+
+background:#27ae60;
+color:white;
+
+}
+
+th,td{
+
+padding:10px;
+text-align:center;
+
+}
+
+.total{
+
+font-size:22px;
+font-weight:bold;
+color:red;
+text-align:right;
+
+}
+
+.footer{
+
+margin-top:20px;
+text-align:center;
+color:gray;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍔 Food Ordering System</h1>
+
+<form method="POST" onsubmit="return validateForm()">
+
+<label><b>Customer Name</b></label>
+
+<input
+type="text"
+id="customer"
+name="customer"
+placeholder="Enter Customer Name">
+
+<h2>Select Food</h2>
+
+<div class="menu">
+
+{% for item,price in menu.items() %}
+
+<div class="item">
+
+<label>
+
+<input
+type="checkbox"
+name="food"
+value="{{item}}">
+
+{{item}}
+
+-
+
+₹{{price}}
+
+</label>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<button>Place Order</button>
+
+</form>
+
+{% if bill %}
+
+<div class="bill">
+
+<h2>Order Summary</h2>
+
+<p><b>Customer :</b> {{bill.customer}}</p>
+
+<table>
+
+<tr>
+
+<th>Food Item</th>
+
+<th>Price</th>
+
+</tr>
+
+{% for item,price in bill.items %}
+
+<tr>
+
+<td>{{item}}</td>
+
+<td>₹{{price}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<p class="total">
+
+Total Amount :
+₹{{bill.total}}
+
+</p>
+
+</div>
+
+{% endif %}
+
+<div class="footer">
+
+Food Ordering System Using Flask
+
+</div>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+let customer=document.getElementById("customer").value;
+
+if(customer==""){
+
+alert("Please Enter Customer Name");
+
+return false;
+
+}
+
+let food=document.querySelectorAll("input[name='food']:checked");
+
+if(food.length==0){
+
+alert("Please Select At Least One Food Item");
+
+return false;
+
+}
+
+return true;
+
+}
+
+</script>
+
+</body>
+
+</html>
